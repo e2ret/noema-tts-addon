@@ -1,0 +1,24 @@
+name: "NOEMA TTS"
+version: "1.0.0"
+slug: "noema_tts"
+description: "Локальный русский нейросетевой TTS для Home Assistant по протоколу Wyoming"
+url: "https://github.com/e2ret/noema-tts-addon"
+# Раскомментируйте строку ниже после публикации образа через GitHub Actions, чтобы HA скачивал готовый образ без сборки:
+# image: "ghcr.io/e2ret/noema-tts-{arch}"
+arch:
+  - amd64
+startup: services
+boot: auto
+init: false
+ports:
+  10200/tcp: 10200
+ports_description:
+  10200/tcp: "Wyoming TTS server"
+options:
+  voice: "female"
+  threads: 2
+  debug: false
+schema:
+  voice: "list(female|male)"
+  threads: "int(1,16)"
+  debug: "bool"

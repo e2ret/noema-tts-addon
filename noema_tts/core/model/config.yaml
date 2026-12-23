@@ -1,0 +1,17 @@
+num_threads: 2
+version: noema_tts.core.1.0.0
+lib_version: 1.34
+
+submodels:
+  - id: tts
+    inputs:
+      text: text
+      voice: voice
+    outputs:
+      audio: audio
+      is_eos: is_eos
+
+features:
+  - feature_ids: [tts]
+    submodel_id: tts
+    submodel_version: tts
