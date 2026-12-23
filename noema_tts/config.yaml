@@ -4,7 +4,7 @@ slug: "noema_tts"
 description: "Локальный русский нейросетевой TTS для Home Assistant по протоколу Wyoming"
 url: "https://github.com/e2ret/noema-tts-addon"
 # Раскомментируйте строку ниже после публикации образа через GitHub Actions, чтобы HA скачивал готовый образ без сборки:
-# image: "ghcr.io/e2ret/noema-tts-{arch}"
+image: "ghcr.io/e2ret/noema-tts-{arch}"
 arch:
   - amd64
 startup: services
