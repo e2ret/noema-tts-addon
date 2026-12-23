@@ -1,5 +1,5 @@
 {
   "versions": {
-    "tts": "config.yaml"
+    "core": "config.yaml"
   }
 }

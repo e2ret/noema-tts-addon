@@ -54,7 +54,7 @@ int main(int argc, char** argv) {
   const std::string tts_part_dir = argv[2];
   EnsureNodesRegistered();
 
-  RuntimePart core = ReadPart(core_dir, "tts");
+  RuntimePart core = ReadPart(core_dir, "core");
   std::vector<RuntimePart> parts = {ReadPart(tts_part_dir, "tts")};
   RuntimeManager manager(core, std::move(parts), EnvironmentsMap{}, {"tts"});
   if (const auto state = manager.InitialUpdateState(); !state.inactive_versions.empty()) {

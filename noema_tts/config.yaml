@@ -1,5 +1,5 @@
 name: "NOEMA TTS"
-version: "1.0.0"
+version: "1.0.1"
 slug: "noema_tts"
 description: "Локальный русский нейросетевой TTS для Home Assistant по протоколу Wyoming"
 url: "https://github.com/e2ret/noema-tts-addon"
