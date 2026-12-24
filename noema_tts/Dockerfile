@@ -33,7 +33,7 @@ RUN cmake -S /opt/tts_cli -B /opt/tts_cli/build \
     && cmake --build /opt/tts_cli/build -j"$(nproc)" --target noema-tts-worker \
     && strip /opt/tts_cli/build/noema-tts-worker
 
-# Stage 2: Minimal runtime image with Wyoming TTS server
+# Stage 2: Self-contained runtime image with embedded TTS models
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -45,7 +45,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3-venv \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/venv \
-    && /opt/venv/bin/pip install --no-cache-dir wyoming huggingface_hub
+    && /opt/venv/bin/pip install --no-cache-dir wyoming huggingface_hub \
+    && /opt/venv/bin/hf download ai-sage/GigaEdge-Models --include "tts/*" --local-dir /opt/noema_tts/model \
+    && rm -rf /opt/noema_tts/model/.cache /root/.cache
 
 COPY --from=builder /opt/tts_cli/build/noema-tts-worker /usr/local/bin/noema-tts-worker
 COPY core /opt/noema_tts/core

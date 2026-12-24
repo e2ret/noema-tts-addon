@@ -17,9 +17,9 @@ if [[ -f "${OPTIONS_FILE}" ]]; then
 fi
 
 if [[ ! -f "${TTS_MODEL_DIR}/config.yaml" ]]; then
-  echo "[noema-tts] Downloading TTS models (~267 MB)..."
+  echo "[noema-tts] Initializing bundled TTS models..."
   mkdir -p "${MODEL_ROOT}"
-  /opt/venv/bin/hf download ai-sage/GigaEdge-Models --include "tts/*" --local-dir "${MODEL_ROOT}"
+  cp -r /opt/noema_tts/model/tts "${MODEL_ROOT}/"
 fi
 
 if [[ -f "${TTS_MODEL_DIR}/config.yaml" ]]; then
